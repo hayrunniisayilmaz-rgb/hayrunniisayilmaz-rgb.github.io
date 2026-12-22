@@ -230,9 +230,11 @@ a{color:var(--terra)}
 <p class="kicker">Bilgi talebi</p>
 <h2>Bilgi talep formu</h2>
 <p class="lead">Formu doldurmanızın ardından size e-posta veya telefon yoluyla dönüş yapılacaktır. Çocuğunuzun sağlık durumu, tanısı veya kullandığı ilaçlar gibi ayrıntıları bu forma yazmamanız; bu bilgileri görüşme sırasında paylaşmanız rica olunur.</p>
-<form class="fbox" action="https://formspree.io/f/xyejbyek" method="POST">
+<form class="fbox" action="https://formsubmit.co/hayrunniisayilmaz@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Web sitesi: yeni bilgi talebi">
-<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div class="fgrid">
 <div><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="Ad Soyad" type="text" required autocomplete="name"></div>
 <div><label for="f-eposta">E-posta adresiniz</label><input id="f-eposta" name="E-posta" type="email" required autocomplete="email"></div>
@@ -258,8 +260,8 @@ a{color:var(--terra)}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var b=f.querySelector('button');b.disabled=true;d.textContent='Gönderiliyor...';
-    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
-      .then(function(r){if(!r.ok)throw 0;f.hidden=true;t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});})
+    fetch('https://formsubmit.co/ajax/hayrunniisayilmaz@gmail.com',{method:'POST',body:new FormData(f),mode:'no-cors'})
+      .then(function(){f.hidden=true;t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});})
       .catch(function(){b.disabled=false;d.textContent='Form şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin veya e-posta ile ulaşın.';});
   });
 })();
