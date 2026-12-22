@@ -31,7 +31,7 @@ a{color:var(--terra)}
 <p style="font-family:Lora,Georgia,serif;font-size:22px;color:var(--terra);margin:0 0 14px;line-height:1.35">Her çocuğun gelişimi kendine özgüdür.</p>
 <p style="font-size:17px;color:var(--soft);margin:0 0 28px;max-width:520px">Okul öncesi ve ilkokul dönemindeki çocukların gelişimsel ve duygusal süreçlerine yönelik, bilimsel temelli psikolojik destek ve aile rehberliği.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;margin:0 0 28px">
-<a href="#iletisim" style="background:var(--terra);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600">Ön görüşme için iletişim</a>
+<a href="#form" style="background:var(--terra);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:600">Ön görüşme için iletişim</a>
 <a href="#surec" style="border:1.5px solid var(--terra);color:var(--terra);text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600">Süreç nasıl işler?</a>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--soft)"><span style="border:1px solid var(--line);border-radius:999px;padding:5px 12px">ABA</span><span style="border:1px solid var(--line);border-radius:999px;padding:5px 12px">Floortime 1. Düzey</span><span style="border:1px solid var(--line);border-radius:999px;padding:5px 12px">BDT eğitimi (devam)</span><span style="border:1px solid var(--line);border-radius:999px;padding:5px 12px">Pedagojik Formasyon</span></div>
@@ -224,12 +224,38 @@ a{color:var(--terra)}
 </div>
 </section>
 
+<style>.fbox{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--terra);border-radius:18px;padding:28px}.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.fbox label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}.fbox input,.fbox select,.fbox textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px}.fbox textarea{min-height:110px;resize:vertical}.fbox .opt{font-weight:400;color:var(--soft)}.fbox .help{font-size:13px;color:var(--soft);margin:6px 0 0}.fbox .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:18px 0}.fbox .chk input{width:auto;margin-top:4px}.fbox button{background:var(--terra);color:#fff;border:0;border-radius:999px;padding:14px 30px;font:inherit;font-weight:700;cursor:pointer}</style>
+<section class="sec" id="form" style="background:var(--tint)">
+<div class="wrap" style="max-width:760px">
+<p class="kicker">Bilgi talebi</p>
+<h2>Bilgi talep formu</h2>
+<p class="lead">Formu doldurmanızın ardından size e-posta veya telefon yoluyla dönüş yapılacaktır. Çocuğunuzun sağlık durumu, tanısı veya kullandığı ilaçlar gibi ayrıntıları bu forma yazmamanız; bu bilgileri görüşme sırasında paylaşmanız rica olunur.</p>
+<form class="fbox" action="https://formsubmit.co/hayrunniisayilmaz@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Web sitesi: yeni bilgi talebi">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://hayrunniisayilmaz-rgb.github.io/tesekkurler.html">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="fgrid">
+<div><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="Ad Soyad" type="text" required autocomplete="name"></div>
+<div><label for="f-eposta">E-posta adresiniz</label><input id="f-eposta" name="E-posta" type="email" required autocomplete="email"></div>
+<div><label for="f-tel">Telefon <span class="opt">(isteğe bağlı)</span></label><input id="f-tel" name="Telefon" type="tel" autocomplete="tel"></div>
+<div><label for="f-yas">Çocuğunuzun yaşı</label><select id="f-yas" name="Çocuğun yaşı" required><option value="">Seçiniz</option><option>0–2</option><option>3–4</option><option>5–6</option><option>7–8</option><option>9–10</option><option>10 üzeri</option></select></div>
+<div><label for="f-konu">Başvuru konusu</label><select id="f-konu" name="Konu" required><option value="">Seçiniz</option><option>Gelişimsel süreçler</option><option>Duygusal zorluklar</option><option>Uyum ve davranış</option><option>Ebeveyn rehberliği</option><option>Diğer</option></select></div>
+<div><label for="f-iletisim">Tercih edilen dönüş şekli</label><select id="f-iletisim" name="Dönüş tercihi"><option>E-posta</option><option>Telefon</option></select></div>
+</div>
+<div style="margin-top:16px"><label for="f-mesaj">Kısa açıklama</label><textarea id="f-mesaj" name="Açıklama" maxlength="600" required></textarea><p class="help">En fazla birkaç cümle yeterlidir. Lütfen sağlık bilgisi paylaşmayınız.</p></div>
+<label class="chk"><input type="checkbox" name="KVKK onayı" value="Onaylandı" required><span><a href="kvkk.html">Aydınlatma metnini</a> okudum. Bilgilerimin yalnızca talebimin yanıtlanması amacıyla, yurt dışında bulunan form ve e-posta hizmeti sağlayıcıları aracılığıyla işlenmesine açık rıza veriyorum.</span></label>
+<button type="submit">Formu gönder</button>
+</form>
+</div>
+</section>
+
 <footer style="border-top:1px solid var(--line);background:var(--card)">
 <div class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:13px">
 <span>© 2026 Psk. Hayrunnisa Yılmaz</span><span>Son güncelleme: Aralık 2026</span><span>@psk.nisayilmaz</span>
 </div>
 <div class="wrap" style="padding-bottom:28px;color:var(--soft);font-size:12px;line-height:1.6">
-<strong>Gizlilik ve kişisel veriler:</strong> Bu site ziyaretçilerden form aracılığıyla veri toplamaz. E-posta yoluyla paylaşılan bilgiler yalnızca talebin yanıtlanması amacıyla kullanılır, 6698 sayılı Kişisel Verilerin Korunması Kanunu ve mesleki etik ilkeler çerçevesinde gizli tutulur. Sitedeki içerikler genel bilgilendirme amaçlıdır.
+<strong>Gizlilik ve kişisel veriler:</strong> Bilgi talep formu ve e-posta yoluyla paylaşılan bilgiler yalnızca talebin yanıtlanması amacıyla kullanılır, 6698 sayılı Kişisel Verilerin Korunması Kanunu ve mesleki etik ilkeler çerçevesinde gizli tutulur. Ayrıntılar için <a href="kvkk.html">KVKK aydınlatma metni</a>. Sitedeki içerikler genel bilgilendirme amaçlıdır.
 </div>
 </footer>
 <a href="#iletisim" aria-label="İletişime geç" style="position:fixed;right:16px;bottom:16px;background:var(--terra);color:#fff;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 6px 18px rgba(58,47,40,.25);z-index:10">✉ İletişim</a>
