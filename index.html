@@ -244,7 +244,26 @@ a{color:var(--terra)}
 <div style="margin-top:16px"><label for="f-mesaj">Kısa açıklama</label><textarea id="f-mesaj" name="Açıklama" maxlength="600" required></textarea><p class="help">En fazla birkaç cümle yeterlidir. Lütfen sağlık bilgisi paylaşmayınız.</p></div>
 <label class="chk"><input type="checkbox" name="KVKK onayı" value="Onaylandı" required><span><a href="kvkk.html">Aydınlatma metnini</a> okudum. Bilgilerimin yalnızca talebimin yanıtlanması amacıyla, yurt dışında bulunan form ve e-posta hizmeti sağlayıcıları aracılığıyla işlenmesine açık rıza veriyorum.</span></label>
 <button type="submit">Formu gönder</button>
+<p id="f-durum" role="status" style="margin:14px 0 0;font-size:14px;color:var(--soft)"></p>
 </form>
+<div id="f-tesekkur" hidden style="background:var(--card);border:1px solid var(--line);border-top:4px solid var(--olive);border-radius:18px;padding:32px;text-align:center">
+<div style="display:inline-flex;width:56px;height:56px;border-radius:50%;background:var(--olive);color:#fff;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px">✓</div>
+<h3 style="font-size:24px;margin:0 0 10px">Talebiniz alındı</h3>
+<p style="margin:0;color:var(--soft)">İlginiz için teşekkür ederiz. Talebiniz değerlendirildikten sonra tercih ettiğiniz yolla size dönüş yapılacaktır.</p>
+</div>
+<script>
+(function(){
+  var f=document.querySelector('form.fbox'),d=document.getElementById('f-durum'),t=document.getElementById('f-tesekkur');
+  if(!f||!window.fetch)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button');b.disabled=true;d.textContent='Gönderiliyor...';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){if(!r.ok)throw 0;f.hidden=true;t.hidden=false;t.scrollIntoView({behavior:'smooth',block:'center'});})
+      .catch(function(){b.disabled=false;d.textContent='Form şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin veya e-posta ile ulaşın.';});
+  });
+})();
+</script>
 </div>
 </section>
 
